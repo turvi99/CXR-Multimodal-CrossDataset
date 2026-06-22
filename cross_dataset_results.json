@@ -1,0 +1,118 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "tr_loss": 0.4734,
+      "val_loss": 0.3501,
+      "val_auc": 0.8714,
+      "cv_auc": 0.8705,
+      "elapsed_s": 1573
+    },
+    {
+      "epoch": 2,
+      "tr_loss": 0.2875,
+      "val_loss": 0.2357,
+      "val_auc": 0.9328,
+      "cv_auc": 0.8407,
+      "elapsed_s": 1555
+    },
+    {
+      "epoch": 3,
+      "tr_loss": 0.1919,
+      "val_loss": 0.1844,
+      "val_auc": 0.9607,
+      "cv_auc": 0.7694,
+      "elapsed_s": 1562
+    },
+    {
+      "epoch": 4,
+      "tr_loss": 0.1325,
+      "val_loss": 0.1535,
+      "val_auc": 0.9746,
+      "cv_auc": 0.7132,
+      "elapsed_s": 1568
+    },
+    {
+      "epoch": 5,
+      "tr_loss": 0.0982,
+      "val_loss": 0.1245,
+      "val_auc": 0.9816,
+      "cv_auc": 0.7183,
+      "elapsed_s": 1531
+    },
+    {
+      "epoch": 6,
+      "tr_loss": 0.0631,
+      "val_loss": 0.1346,
+      "val_auc": 0.9824,
+      "cv_auc": 0.7658,
+      "elapsed_s": 1563
+    },
+    {
+      "epoch": 7,
+      "tr_loss": 0.0446,
+      "val_loss": 0.1186,
+      "val_auc": 0.985,
+      "cv_auc": 0.7273,
+      "elapsed_s": 1500
+    },
+    {
+      "epoch": 8,
+      "tr_loss": 0.0307,
+      "val_loss": 0.1121,
+      "val_auc": 0.986,
+      "cv_auc": 0.7383,
+      "elapsed_s": 1568
+    },
+    {
+      "epoch": 9,
+      "tr_loss": 0.0249,
+      "val_loss": 0.1145,
+      "val_auc": 0.9862,
+      "cv_auc": 0.7389,
+      "elapsed_s": 1425
+    },
+    {
+      "epoch": 10,
+      "tr_loss": 0.0208,
+      "val_loss": 0.1108,
+      "val_auc": 0.9868,
+      "cv_auc": 0.7346,
+      "elapsed_s": 1426
+    }
+  ],
+  "per_dataset": {
+    "MIMIC (in-domain val)": {
+      "loss": 0.1121,
+      "mean_auc": 0.986,
+      "per_class": {
+        "Atelectasis": 0.9911,
+        "Cardiomegaly": 0.9966,
+        "Consolidation": 0.9907,
+        "Edema": 0.9838,
+        "Effusion": 0.9556,
+        "No Finding": 0.9873,
+        "Pneumonia": 0.989,
+        "Pneumothorax": 0.9871,
+        "Lung Opacity": 0.9887,
+        "Fracture": 0.9905
+      }
+    },
+    "CheXpert (cross-val)": {
+      "loss": 1.6141,
+      "mean_auc": 0.7383,
+      "per_class": {
+        "Atelectasis": 1.0,
+        "Cardiomegaly": 0.8655,
+        "Consolidation": 0.44,
+        "Edema": 1.0,
+        "Effusion": 0.9829,
+        "No Finding": 1.0,
+        "Pneumonia": 0.4833,
+        "Pneumothorax": 0.4456,
+        "Lung Opacity": 0.9607,
+        "Fracture": 0.2045
+      }
+    }
+  }
+}
