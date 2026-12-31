@@ -1,18 +1,31 @@
-# Large model weights
+# Model weights & checkpoints
 *.pth
+*.pt
+*.ckpt
 
-# Data files
+# Datasets & extracted caches (keep MIMIC-CXR / NIH data private)
 *.csv
+*.zip
 official_data_iccv_final/
 chexpert/
+clinfuse_outputs/image_cache/
 
-# Python cache
+# Keep verified JSON results tracked; ignore ad-hoc scratch outputs
+!clinfuse_outputs/results_*.json
+!clinfuse_outputs/ablation_summary.json
+
+# Python cache & environments
 __pycache__/
 *.py[cod]
 *$py.class
+.venv/
+venv/
+env/
 
-# Jupyter
+# Jupyter & IDE
 .ipynb_checkpoints/
+.vscode/
+.idea/
 
 # OS generated files
 .DS_Store

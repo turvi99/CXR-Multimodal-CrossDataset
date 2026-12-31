@@ -1,0 +1,495 @@
+{
+  "config": {
+    "variant": "cross_attn",
+    "head": "conditioned",
+    "fusion": "mha",
+    "folds": 1,
+    "bootstrap": 1000,
+    "batch_size": 4,
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "epochs": 10,
+    "patience": 3,
+    "embed_dim": 128,
+    "max_text_len": 64,
+    "dropout": 0.3,
+    "lambda_domain": 0.1,
+    "lambda_meta": 0.05,
+    "text_section": "impression_first",
+    "uncertainty": "ignore",
+    "device": "cpu",
+    "seed": 42,
+    "label_source_mimic": "nlp_keyword_rules"
+  },
+  "parameters": {
+    "img_enc": {
+      "total": 1001120,
+      "trainable": 718752
+    },
+    "txt_enc": {
+      "total": 108408960,
+      "trainable": 14274432
+    },
+    "fusion": {
+      "total": 132608,
+      "trainable": 132608
+    },
+    "domain_h": {
+      "total": 16643,
+      "trainable": 16643
+    },
+    "clf": {
+      "total": 34216,
+      "trainable": 34216
+    },
+    "_summary": {
+      "total": 109593547,
+      "trainable": 15176651
+    }
+  },
+  "aggregate": {
+    "MIMIC (in-domain val)": {
+      "mean_auc": 0.9246,
+      "std_auc": 0.0,
+      "per_class": {
+        "Atelectasis": 0.8969,
+        "Cardiomegaly": 0.8965,
+        "Consolidation": 0.9541,
+        "Edema": 0.9653,
+        "Effusion": 0.9444,
+        "No Finding": 0.9744,
+        "Pneumonia": 0.9687,
+        "Pneumothorax": 0.9941,
+        "Lung Opacity": 0.912,
+        "Fracture": 0.7398
+      }
+    },
+    "MIMIC (held-out val)": {
+      "mean_auc": 0.9562,
+      "std_auc": 0.0,
+      "per_class": {
+        "Atelectasis": 0.9239,
+        "Cardiomegaly": 0.9379,
+        "Consolidation": 0.9028,
+        "Edema": 0.9727,
+        "Effusion": 0.9616,
+        "No Finding": 0.996,
+        "Pneumonia": 0.9486,
+        "Pneumothorax": 1.0,
+        "Lung Opacity": 0.9189,
+        "Fracture": 1.0
+      }
+    },
+    "ChestX-ray14 (cross-test)": {
+      "mean_auc": 0.6607,
+      "std_auc": 0.0,
+      "per_class": {
+        "Atelectasis": 0.7013,
+        "Cardiomegaly": 0.7345,
+        "Consolidation": 0.6249,
+        "Edema": 0.8106,
+        "Effusion": 0.7585,
+        "No Finding": 0.6967,
+        "Pneumonia": 0.4656,
+        "Pneumothorax": 0.5547,
+        "Lung Opacity": 0.5999,
+        "Fracture": null
+      }
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "best_epoch": 3,
+      "best_val_auc": 0.9246,
+      "dann_active": false,
+      "maml_active": false,
+      "history": [
+        {
+          "epoch": 3,
+          "tr_loss": 0.5527,
+          "val_loss": 0.6218,
+          "val_auc": 0.9246,
+          "elapsed_s": 981
+        },
+        {
+          "epoch": 4,
+          "tr_loss": 0.3924,
+          "val_loss": 0.753,
+          "val_auc": 0.9171,
+          "elapsed_s": 1487
+        },
+        {
+          "epoch": 5,
+          "tr_loss": 0.3763,
+          "val_loss": 0.773,
+          "val_auc": 0.9158,
+          "elapsed_s": 993
+        },
+        {
+          "epoch": 6,
+          "tr_loss": 0.536,
+          "val_loss": 0.6882,
+          "val_auc": 0.9146,
+          "elapsed_s": 917
+        }
+      ],
+      "evaluation": {
+        "MIMIC (in-domain val)": {
+          "mean_auc": 0.9246,
+          "num_evaluated_classes": 10,
+          "per_class": {
+            "Atelectasis": 0.8969,
+            "Cardiomegaly": 0.8965,
+            "Consolidation": 0.9541,
+            "Edema": 0.9653,
+            "Effusion": 0.9444,
+            "No Finding": 0.9744,
+            "Pneumonia": 0.9687,
+            "Pneumothorax": 0.9941,
+            "Lung Opacity": 0.912,
+            "Fracture": 0.7398
+          },
+          "counts": {
+            "Atelectasis": {
+              "pos": 303,
+              "neg": 870,
+              "ignored": 0
+            },
+            "Cardiomegaly": {
+              "pos": 145,
+              "neg": 1028,
+              "ignored": 0
+            },
+            "Consolidation": {
+              "pos": 71,
+              "neg": 1102,
+              "ignored": 0
+            },
+            "Edema": {
+              "pos": 190,
+              "neg": 983,
+              "ignored": 0
+            },
+            "Effusion": {
+              "pos": 291,
+              "neg": 882,
+              "ignored": 0
+            },
+            "No Finding": {
+              "pos": 305,
+              "neg": 868,
+              "ignored": 0
+            },
+            "Pneumonia": {
+              "pos": 115,
+              "neg": 1058,
+              "ignored": 0
+            },
+            "Pneumothorax": {
+              "pos": 67,
+              "neg": 1106,
+              "ignored": 0
+            },
+            "Lung Opacity": {
+              "pos": 270,
+              "neg": 903,
+              "ignored": 0
+            },
+            "Fracture": {
+              "pos": 56,
+              "neg": 1117,
+              "ignored": 0
+            }
+          },
+          "bootstrap_n": 1000,
+          "mean_auc_ci95": [
+            0.9145,
+            0.9344
+          ],
+          "per_class_ci95": {
+            "Atelectasis": [
+              0.8726,
+              0.9203
+            ],
+            "Cardiomegaly": [
+              0.8683,
+              0.9229
+            ],
+            "Consolidation": [
+              0.9224,
+              0.976
+            ],
+            "Edema": [
+              0.952,
+              0.978
+            ],
+            "Effusion": [
+              0.9296,
+              0.9579
+            ],
+            "No Finding": [
+              0.9662,
+              0.9821
+            ],
+            "Pneumonia": [
+              0.9517,
+              0.9829
+            ],
+            "Pneumothorax": [
+              0.9867,
+              0.9983
+            ],
+            "Lung Opacity": [
+              0.8906,
+              0.9324
+            ],
+            "Fracture": [
+              0.6644,
+              0.8147
+            ]
+          },
+          "loss": 0.6218,
+          "n_images": 1173,
+          "n_patients": 319
+        },
+        "MIMIC (held-out val)": {
+          "mean_auc": 0.9562,
+          "num_evaluated_classes": 10,
+          "per_class": {
+            "Atelectasis": 0.9239,
+            "Cardiomegaly": 0.9379,
+            "Consolidation": 0.9028,
+            "Edema": 0.9727,
+            "Effusion": 0.9616,
+            "No Finding": 0.996,
+            "Pneumonia": 0.9486,
+            "Pneumothorax": 1.0,
+            "Lung Opacity": 0.9189,
+            "Fracture": 1.0
+          },
+          "counts": {
+            "Atelectasis": {
+              "pos": 14,
+              "neg": 61,
+              "ignored": 0
+            },
+            "Cardiomegaly": {
+              "pos": 14,
+              "neg": 61,
+              "ignored": 0
+            },
+            "Consolidation": {
+              "pos": 3,
+              "neg": 72,
+              "ignored": 0
+            },
+            "Edema": {
+              "pos": 20,
+              "neg": 55,
+              "ignored": 0
+            },
+            "Effusion": {
+              "pos": 37,
+              "neg": 38,
+              "ignored": 0
+            },
+            "No Finding": {
+              "pos": 12,
+              "neg": 63,
+              "ignored": 0
+            },
+            "Pneumonia": {
+              "pos": 5,
+              "neg": 70,
+              "ignored": 0
+            },
+            "Pneumothorax": {
+              "pos": 1,
+              "neg": 74,
+              "ignored": 0
+            },
+            "Lung Opacity": {
+              "pos": 17,
+              "neg": 58,
+              "ignored": 0
+            },
+            "Fracture": {
+              "pos": 1,
+              "neg": 74,
+              "ignored": 0
+            }
+          },
+          "bootstrap_n": 1000,
+          "mean_auc_ci95": [
+            0.9232,
+            0.9753
+          ],
+          "per_class_ci95": {
+            "Atelectasis": [
+              0.8424,
+              0.9901
+            ],
+            "Cardiomegaly": [
+              0.8577,
+              0.99
+            ],
+            "Consolidation": [
+              0.7533,
+              1.0
+            ],
+            "Edema": [
+              0.93,
+              1.0
+            ],
+            "Effusion": [
+              0.9121,
+              0.9957
+            ],
+            "No Finding": [
+              0.9832,
+              1.0
+            ],
+            "Pneumonia": [
+              0.8067,
+              1.0
+            ],
+            "Pneumothorax": [
+              1.0,
+              1.0
+            ],
+            "Lung Opacity": [
+              0.8489,
+              0.9694
+            ],
+            "Fracture": [
+              1.0,
+              1.0
+            ]
+          },
+          "loss": 0.4818,
+          "n_images": 75,
+          "n_patients": 16,
+          "label_source": "nlp_keyword_rules"
+        },
+        "ChestX-ray14 (cross-test)": {
+          "mean_auc": 0.6607,
+          "num_evaluated_classes": 9,
+          "per_class": {
+            "Atelectasis": 0.7013,
+            "Cardiomegaly": 0.7345,
+            "Consolidation": 0.6249,
+            "Edema": 0.8106,
+            "Effusion": 0.7585,
+            "No Finding": 0.6967,
+            "Pneumonia": 0.4656,
+            "Pneumothorax": 0.5547,
+            "Lung Opacity": 0.5999,
+            "Fracture": null
+          },
+          "counts": {
+            "Atelectasis": {
+              "pos": 823,
+              "neg": 7177,
+              "ignored": 0
+            },
+            "Cardiomegaly": {
+              "pos": 192,
+              "neg": 7808,
+              "ignored": 0
+            },
+            "Consolidation": {
+              "pos": 297,
+              "neg": 7703,
+              "ignored": 0
+            },
+            "Edema": {
+              "pos": 169,
+              "neg": 7831,
+              "ignored": 0
+            },
+            "Effusion": {
+              "pos": 976,
+              "neg": 7024,
+              "ignored": 0
+            },
+            "No Finding": {
+              "pos": 4337,
+              "neg": 3663,
+              "ignored": 0
+            },
+            "Pneumonia": {
+              "pos": 106,
+              "neg": 7894,
+              "ignored": 0
+            },
+            "Pneumothorax": {
+              "pos": 363,
+              "neg": 7637,
+              "ignored": 0
+            },
+            "Lung Opacity": {
+              "pos": 1451,
+              "neg": 6549,
+              "ignored": 0
+            },
+            "Fracture": {
+              "pos": 0,
+              "neg": 0,
+              "ignored": 8000
+            }
+          },
+          "bootstrap_n": 1000,
+          "mean_auc_ci95": [
+            0.6503,
+            0.6711
+          ],
+          "per_class_ci95": {
+            "Atelectasis": [
+              0.6844,
+              0.7182
+            ],
+            "Cardiomegaly": [
+              0.6996,
+              0.7673
+            ],
+            "Consolidation": [
+              0.5918,
+              0.6592
+            ],
+            "Edema": [
+              0.7863,
+              0.8355
+            ],
+            "Effusion": [
+              0.7436,
+              0.775
+            ],
+            "No Finding": [
+              0.6855,
+              0.7076
+            ],
+            "Pneumonia": [
+              0.4059,
+              0.5252
+            ],
+            "Pneumothorax": [
+              0.5245,
+              0.5829
+            ],
+            "Lung Opacity": [
+              0.5818,
+              0.6166
+            ],
+            "Fracture": null
+          },
+          "loss": 1.4959,
+          "n_images": 8000,
+          "n_patients": 5628,
+          "label_source": "chestxray14_csv (archive (12).zip:Data_Entry_2017.csv; 9 shared classes, Fracture=-1)"
+        }
+      },
+      "checkpoint": "clinfuse_outputs/best_cross_attn_fold1.pth"
+    }
+  ]
+}
